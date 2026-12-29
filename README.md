@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Course API
+
+A small REST API built with Next.js Route Handlers and TypeScript. It manages a list of courses, with routes to list, create, read, update, and delete them.
+
+> **Note:** Data is stored in memory in `lib/courses.ts`. Changes reset when the server restarts. This is for learning and demonstration only.
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org/) (App Router)
+- [TypeScript](https://www.typescriptlang.org/)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js (a current LTS release)
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/Rehabmoh649/API-Course
+cd courseapi
+npm install
+```
+
+### Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The API is available at [http://localhost:3000/api/courses](http://localhost:3000/api/courses).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Endpoints
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Method | Route | Description | Success | Errors |
+| --- | --- | --- | --- | --- |
+| GET | `/api/courses` | List all courses | 200 | — |
+| POST | `/api/courses` | Create a course | 201 | 400 if `title` is missing |
+| GET | `/api/courses/:id` | Get one course | 200 | 404 if not found |
+| PATCH | `/api/courses/:id` | Update `title` and/or `completed` | 200 | 400 for invalid fields, 404 if not found |
+| DELETE | `/api/courses/:id` | Delete a course | 204 | 404 if not found |
 
-## Learn More
+### Course Object
 
-To learn more about Next.js, take a look at the following resources:
+```json
+{
+  "id": 1,
+  "title": "Next.js Basics",
+  "completed": false
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Examples
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Create a course:
 
-## Deploy on Vercel
+```bash
+curl -X POST http://localhost:3000/api/courses \
+  -H "Content-Type: application/json" \
+  -d '{"title": "React Hooks"}'
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Update a course:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+curl -X PATCH http://localhost:3000/api/courses/2 \
+  -H "Content-Type: application/json" \
+  -d '{"completed": false}'
+```
+
+## Project Structure
+
+```text
+app/api/courses/route.ts        GET (list), POST (create)
+app/api/courses/[id]/route.ts   GET (one), PATCH (update), DELETE
+lib/courses.ts                  Course type and in-memory data
+```
+
+## Testing
+
+The endpoints were tested manually with Thunder Client. Start the server with `npm run dev`, then send requests to the routes above.
+
+## Contributing
+
+1. Create a focused branch for your changes.
+2. Keep commits small and use descriptive messages (e.g., `feat: add course PATCH route`).
+3. Run `npm run lint` and `npm run build` before pushing.
