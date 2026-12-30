@@ -1,4 +1,4 @@
-import { courses } from "../../../../lib/courses";
+import { courses } from "../../../../../lib/courses";
 
 type RouteContext = {
     params: Promise<{ id: string }>;

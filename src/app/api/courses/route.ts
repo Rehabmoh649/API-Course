@@ -1,12 +1,9 @@
-import { tasks, type Task } from "../../../lib/tasks";
+import { courses, type Course } from "../../../../lib/courses";
 
-// READ: GET /api/tasks
 export async function GET() {
-    return Response.json(tasks);
+    return Response.json(courses);
 }
 
-
-// CREATE: POST /api/tasks
 export async function POST(request: Request) {
     const body = await request.json();
 
@@ -17,14 +14,13 @@ export async function POST(request: Request) {
         );
     }
 
-  
-    const newTask: Task = {
-        id: Math.max(0, ...tasks.map((task) => task.id)) + 1,
+    const newCourse: Course = {
+        id: Math.max(0, ...courses.map((c) => c.id)) + 1,
         title: body.title.trim(),
         completed: false,
     };
 
-    tasks.push(newTask);
+    courses.push(newCourse);
 
-    return Response.json(newTask, { status: 201 });
+    return Response.json(newCourse, { status: 201 });
 }

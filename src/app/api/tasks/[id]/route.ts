@@ -1,4 +1,4 @@
-import { tasks } from "../../../../lib/tasks";
+import { tasks } from "../../../../../lib/tasks";
 
 type RouteContext = {
     params: Promise<{

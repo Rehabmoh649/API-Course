@@ -1,7 +1,4 @@
-const users = [
-
-    { id: 1, name: 'Rehab ' }, { id: 2, name: 'Batool' }, { id: 3, name: 'Nada', }
-]
+import { users, type User } from '../../../../lib/users';
 
 export async function GET() {
     return Response.json(users);
@@ -17,6 +14,7 @@ export async function POST(request: Request) {
         );
     }
 
-    const user = { id: crypto.randomUUID(), name: body.name };
+    const user: User = { id: crypto.randomUUID(), name: body.name };
+    users.push(user);
     return Response.json(user, { status: 201 });
 }

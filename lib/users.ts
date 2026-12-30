@@ -1,4 +1,7 @@
-const users = [
+export type User = { id: string; name: string };
 
-    { id: 1, name: 'Rehab ' }, { id: 2, name: 'Batool' }, { id: 3, name: 'Nada', }
-]
+export const users: User[] = [
+    { id: '1', name: 'Rehab' },
+    { id: '2', name: 'Batool' },
+    { id: '3', name: 'Nada' },
+];
